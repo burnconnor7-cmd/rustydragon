@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: dnd-rustic-store-live
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start

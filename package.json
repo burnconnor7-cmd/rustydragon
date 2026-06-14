@@ -1,0 +1,13 @@
+{
+  "name": "dnd-rustic-store-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A live rustic DND store with shared baskets and real-time stock removal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

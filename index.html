@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rusty Dragon Market | Live DND Store</title>
+  <meta name="description" content="A professional medieval DND shop with themed pages, animated interactions and live shared stock." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="home">
+  <div class="background-atmosphere" aria-hidden="true">
+    <span class="dust d1"></span>
+    <span class="dust d2"></span>
+    <span class="dust d3"></span>
+    <span class="dust d4"></span>
+    <span class="dust d5"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="store-sign" href="#home" data-page-link="home" aria-label="Go to home page">
+      <span class="sign-chain left"></span>
+      <span class="sign-chain right"></span>
+      <small>Adventurer Supply</small>
+      <strong>The Rusty Dragon Market</strong>
+    </a>
+
+    <nav class="main-nav" aria-label="Store pages">
+      <button type="button" data-page-link="home" class="active">Home</button>
+      <button type="button" data-page-link="weapons">Weapons</button>
+      <button type="button" data-page-link="armour">Armour</button>
+      <button type="button" data-page-link="potions">Potions</button>
+      <button type="button" data-page-link="healing">Healing</button>
+      <button type="button" data-page-link="tavern">Tavern</button>
+      <button type="button" data-page-link="magic">Magic</button>
+    </nav>
+
+    <div class="header-actions">
+      <span class="live-status offline" id="liveStatus">Local mode</span>
+      <button class="cart-button" id="cartButton" aria-label="Open basket">
+        <span>Satchel</span>
+        <strong id="cartCount">0</strong>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="home-page page-view active" id="homePage" data-page="home">
+      <div class="hero-scene">
+        <div class="hero-copy">
+          <p class="mini-label">Welcome, traveller</p>
+          <h1>Step inside the oldest adventurer’s market in the realm.</h1>
+          <p>Browse live stock, reserve items into your satchel, and watch the shelves update for every player using the same link.</p>
+          <div class="hero-buttons">
+            <button class="button primary" type="button" data-page-link="weapons">Enter the armoury</button>
+            <button class="button ghost" type="button" data-page-link="potions">Visit the apothecary</button>
+          </div>
+        </div>
+
+        <div class="medieval-window" aria-hidden="true">
+          <div class="window-arch"></div>
+          <div class="vine vine-a"></div>
+          <div class="vine vine-b"></div>
+          <div class="display-sword"></div>
+          <div class="display-potion"></div>
+          <div class="display-shield"></div>
+          <div class="candle c1"><span></span></div>
+          <div class="candle c2"><span></span></div>
+        </div>
+      </div>
+
+      <section class="category-showcase" aria-label="Choose a store department">
+        <div class="section-heading">
+          <div>
+            <p class="mini-label">Choose a counter</p>
+            <h2>Themed shop rooms</h2>
+          </div>
+          <p>Each room has its own mood, stock and animated details.</p>
+        </div>
+        <div class="room-grid" id="roomGrid"></div>
+      </section>
+    </section>
+
+    <section class="shop-page page-view" id="shopPage" data-page="shop">
+      <div class="theme-hero" id="themeHero">
+        <div class="theme-copy">
+          <p class="mini-label" id="themeLabel">Armoury</p>
+          <h1 id="themeTitle">Weapons</h1>
+          <p id="themeDescription">Blades, bows, blunt force and the kind of steel that makes goblins rethink their life choices.</p>
+        </div>
+        <div class="theme-art" id="themeArt" aria-hidden="true"></div>
+      </div>
+
+      <aside class="filters panel" aria-label="Shop filters">
+        <label class="search-wrap" for="searchInput">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search the shelves..." autocomplete="off" />
+        </label>
+
+        <label for="categorySelect">
+          <span>Section</span>
+          <select id="categorySelect"></select>
+        </label>
+
+        <label for="raritySelect">
+          <span>Rarity</span>
+          <select id="raritySelect"></select>
+        </label>
+
+        <label for="priceSelect">
+          <span>Price</span>
+          <select id="priceSelect">
+            <option value="all">Any price</option>
+            <option value="under-1">Under 1 gp</option>
+            <option value="1-10">1-10 gp</option>
+            <option value="10-50">10-50 gp</option>
+            <option value="50-500">50-500 gp</option>
+            <option value="500-plus">500+ gp</option>
+          </select>
+        </label>
+
+        <label for="tagSelect">
+          <span>Trait</span>
+          <select id="tagSelect"></select>
+        </label>
+
+        <label for="sortSelect">
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="name-asc">Name A-Z</option>
+            <option value="price-asc">Price low-high</option>
+            <option value="price-desc">Price high-low</option>
+            <option value="rarity-desc">Rarest first</option>
+            <option value="rarity-asc">Common first</option>
+            <option value="stock-desc">Most stock</option>
+          </select>
+        </label>
+
+        <label class="checkbox-row" for="stockOnly">
+          <input id="stockOnly" type="checkbox" />
+          <span>Only stocked</span>
+        </label>
+
+        <div class="active-chips" id="activeChips" aria-live="polite"></div>
+      </aside>
+
+      <div class="results-bar">
+        <div>
+          <h2 id="activeCategoryTitle">Browse the store</h2>
+          <p id="resultCount">Showing all items</p>
+        </div>
+        <button id="clearFilters" class="text-button">Clear filters</button>
+      </div>
+
+      <section class="product-sections" id="productGrid" aria-live="polite"></section>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping satchel">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <p class="mini-label">Your satchel</p>
+          <h2>Reserved stock</h2>
+        </div>
+        <button class="close-button" id="closeCart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="total-line"><span>Total</span><strong id="cartTotal">0 gp</strong></div>
+        <button class="button primary full" id="checkoutButton">Seal the order</button>
+        <button class="text-button full" id="emptyCartButton">Empty satchel</button>
+      </div>
+    </div>
+  </aside>
+
+  <dialog id="checkoutDialog" class="checkout-dialog">
+    <form method="dialog">
+      <p class="mini-label">Order sealed</p>
+      <h2>The merchant locks the chest.</h2>
+      <p>Your order has been marked. Basketed items stay hidden from other players until removed or emptied.</p>
+      <button class="button primary">Close</button>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Run on Render as a Web Service for live shared baskets. Static fallback still shows the full catalogue.</p>
+  </footer>
+
+  <script src="data/items.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
